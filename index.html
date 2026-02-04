@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nom de l'Entreprise - Site Vitrine Universel</title>
+    <meta name="description" content="Site vitrine professionnel pour entreprises, associations et indépendants.">
+    
+    <!-- Police d'écriture Google Fonts (Inter pour un look moderne) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- VARIABLES CSS (Thème) --- */
+        :root {
+            --primary-color: #2563eb; /* Bleu professionnel */
+            --primary-dark: #1e40af;
+            --secondary-color: #1e293b; /* Bleu nuit très foncé */
+            --accent-color: #f59e0b; /* Orange pour les CTA */
+            --text-color: #334155;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+            --radius: 8px;
+            --max-width: 1200px;
+        }
+
+        /* --- RESET & BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- TYPOGRAPHIE --- */
+        h1, h2, h3 {
+            color: var(--secondary-color);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h1 { font-size: 2.5rem; }
+        h2 { font-size: 2rem; margin-bottom: 1rem; text-align: center; }
+        h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+        p { margin-bottom: 1rem; }
+
+        .section-title {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 3rem auto;
+        }
+        
+        .section-subtitle {
+            color: var(--primary-color);
+            text-transform: uppercase;
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- COMPOSANTS --- */
+        .container {
+            width: 90%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-accent {
+            background-color: var(--accent-color);
+            color: var(--white);
+        }
+
+        .btn-accent:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--secondary-color);
+        }
+
+        /* --- 1. HEADER / NAVIGATION --- */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo span { color: var(--primary-color); }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- 2. HERO SECTION --- */
+        #hero {
+            background: linear-gradient(rgba(30, 41, 59, 0.8), rgba(30, 41, 59, 0.8)), url('https://picsum.photos/seed/business/1920/1080');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 8rem 0 6rem 0;
+            text-align: center;
+        }
+
+        #hero h1 {
+            color: var(--white);
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        #hero .hero-text {
+            font-size: 1.25rem;
+            color: #e2e8f0;
+            max-width: 800px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* --- 3. À PROPOS --- */
+        #about {
+            padding: 5rem 0;
+            background-color: var(--white);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image img {
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .value-item h4 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+            color: var(--primary-color);
+        }
+
+        /* --- 4. SERVICES --- */
+        #services {
+            padding: 5rem 0;
+            background-color: var(--bg-light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        /* --- 5. POURQUOI NOUS CHOISIR --- */
+        #why-us {
+            padding: 5rem 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .check-circle {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(37, 99, 235, 0.1);
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* --- 6. TÉMOIGNAGES --- */
+        #testimonials {
+            padding: 5rem 0;
+            background-color: var(--secondary-color);
+            color: var(--white);
+        }
+
+        #testimonials h2, #testimonials .section-subtitle {
+            color: var(--white);
+        }
+
+        #testimonials .section-subtitle {
+            opacity: 0.8;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: var(--radius);
+            backdrop-filter: blur(5px);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .client-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .client-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .client-name h4 {
+            font-size: 1rem;
+            color: var(--white);
+        }
+
+        .client-name span {
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        /* --- 7. CONTACT --- */
+        #contact {
+            padding: 5rem 0;
+            background-color: var(--bg-light);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 3rem;
+            background: var(--white);
+            padding: 3rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-icon {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-top: 3px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: var(--radius);
+            font-family: inherit;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        /* --- 8. FOOTER --- */
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            padding: 3rem 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .social-icons a {
+            font-size: 1.25rem;
+            color: var(--white);
+        }
+
+        /* --- RESPONSIVE MEDIA QUERIES --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.75rem; }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                padding: 1rem;
+                box-shadow: var(--shadow-md);
+                border-top: 1px solid #e2e8f0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .about-content, 
+            .contact-container,
+            .values-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1️⃣ HEADER / NAVIGATION -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <!-- Icone SVG simple pour le logo -->
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+                <span>NomEntreprise</span>
+            </a>
+            
+            <nav>
+                <div class="mobile-menu-btn" id="mobileMenuBtn">☰</div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#hero" onclick="closeMenu()">Accueil</a></li>
+                    <li><a href="#about" onclick="closeMenu()">À propos</a></li>
+                    <li><a href="#services" onclick="closeMenu()">Services</a></li>
+                    <li><a href="#contact" class="btn btn-primary" onclick="closeMenu()">Contact / WhatsApp</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2️⃣ SECTION HERO (ACCROCHE) -->
+        <section id="hero">
+            <div class="container">
+                <h1>Nous transformons vos projets en réalité</h1>
+                <p class="hero-text">
+                    Experts dans notre domaine, nous accompagnons les entreprises et les indépendants avec passion et précision pour atteindre leurs objectifs.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-accent">Nous contacter</a>
+                    <a href="#about" class="btn btn-outline">En savoir plus</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3️⃣ À PROPOS -->
+        <section id="about">
+            <div class="container">
+                <div class="section-title">
+                    <span class="section-subtitle">À propos</span>
+                    <h2>Qui sommes-nous ?</h2>
+                </div>
+                
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>
+                            Fondée avec la vision de révolutionner notre secteur, notre entreprise s'est imposée comme une référence de confiance et de qualité. Nous croyons que chaque succès commence par une écoute active et une compréhension profonde des besoins de nos clients.
+                        </p>
+                        <p>
+                            Notre mission est simple : offrir des solutions sur mesure qui dépassent les attentes. Que vous soyez une grande structure ou un indépendant, nous traitons chaque partenariat avec la même rigueur.
+                        </p>
+                        
+                        <div class="values-grid">
+                            <div class="value-item">
+                                <h4>Transparence</h4>
+                            </div>
+                            <div class="value-item">
+                                <h4>Innovation</h4>
+                            </div>
+                            <div class="value-item">
+                                <h4>Qualité</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://picsum.photos/seed/work/600/400" alt="Équipe au travail" width="600" height="400">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4️⃣ SERVICES -->
+        <section id="services">
+            <div class="container">
+                <div class="section-title">
+                    <span class="section-subtitle">Nos Expertises</span>
+                    <h2>Ce que nous faisons pour vous</h2>
+                </div>
+
+                <div class="services-grid">
+                    <!-- Service 1 -->
+                    <article class="service-card">
+                        <div class="service-icon">⚙️</div>
+                        <h3>Service 1</h3>
+                        <p>Une description courte et percutante de votre premier service principal. Mise en avant de l'efficacité.</p>
+                    </article>
+
+                    <!-- Service 2 -->
+                    <article class="service-card">
+                        <div class="service-icon">🚀</div>
+                        <h3>Service 2</h3>
+                        <p>Détails du deuxième service. Expliquez comment vous résolvez un problème spécifique ici.</p>
+                    </article>
+
+                    <!-- Service 3 -->
+                    <article class="service-card">
+                        <div class="service-icon">💡</div>
+                        <h3>Conseil & Stratégie</h3>
+                        <p>Un accompagnement expert pour guider vos décisions et optimiser votre retour sur investissement.</p>
+                    </article>
+                    
+                    <!-- Service 4 -->
+                    <article class="service-card">
+                        <div class="service-icon">🛠️</div>
+                        <h3>Maintenance</h3>
+                        <p>Support continu et assistance technique pour garantir la pérennité de vos acquis.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5️⃣ POURQUOI NOUS CHOISIR -->
+        <section id="why-us">
+            <div class="container">
+                <div class="section-title">
+                    <span class="section-subtitle">Nos Atouts</span>
+                    <h2>Pourquoi nous choisir ?</h2>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="check-circle">✓</div>
+                        <h3>Expérience Confirmée</h3>
+                        <p>Plus de 10 ans d'expertise dans le domaine.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="check-circle">✓</div>
+                        <h3>Approche Sur Mesure</h3>
+                        <p>Pas de solutions génériques, tout est adapté à vos besoins.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="check-circle">✓</div>
+                        <h3>Proximité</h3>
+                        <p>Une réactivité humaine et disponible à chaque instant.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="check-circle">✓</div>
+                        <h3>Rapport Qualité/Prix</h3>
+                        <p>Des tarifs transparents et compétitifs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6️⃣ TÉMOIGNAGES -->
+        <section id="testimonials">
+            <div class="container">
+                <div class="section-title">
+                    <span class="section-subtitle">Avis Clients</span>
+                    <h2>Ce qu'ils disent de nous</h2>
+                </div>
+
+                <div class="testimonials-grid">
+                    <!-- Avis 1 -->
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"Une équipe incroyablement professionnelle. Ils ont su comprendre nos besoins et livrer dans les délais impartis. Je recommande vivement !"</p>
+                        <div class="client-info">
+                            <img src="https://picsum.photos/seed/user1/100/100" alt="Client 1" class="client-avatar">
+                            <div class="client-name">
+                                <h4>Marie Dupont</h4>
+                                <span>Directrice Marketing</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Avis 2 -->
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"Service impeccable du début à la fin. La réactivité est le point fort de cette entreprise. Merci pour votre accompagnement."</p>
+                        <div class="client-info">
+                            <img src="https://picsum.photos/seed/user2/100/100" alt="Client 2" class="client-avatar">
+                            <div class="client-name">
+                                <h4>Jean Martin</h4>
+                                <span>Entrepreneur Indépendant</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Avis 3 -->
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"Un vrai partenaire de confiance. Leur expertise nous a permis de gagner un temps précieux et d'améliorer nos processus."</p>
+                        <div class="client-info">
+                            <img src="https://picsum.photos/seed/user3/100/100" alt="Client 3" class="client-avatar">
+                            <div class="client-name">
+                                <h4>Sophie Bernard</h4>
+                                <span>Associée Générale</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7️⃣ CONTACT -->
+        <section id="contact">
+            <div class="container">
+                <div class="section-title">
+                    <span class="section-subtitle">Contact</span>
+                    <h2>Démarrons votre projet</h2>
+                </div>
+
+                <div class="contact-container">
+                    <!-- Infos de contact -->
+                    <div class="contact-info">
+                        <h3>Parlons-en</h3>
+                        <p>Vous avez une question ou un projet ? Remplissez le formulaire ou contactez-nous directement via les canaux ci-dessous.</p>
+                        
+                        <div class="contact-info-item">
+                            <div class="contact-icon">📞</div>
+                            <div>
+                                <h4>Téléphone</h4>
+                                <p>+33 1 23 45 67 89</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-icon">💬</div>
+                            <div>
+                                <h4>WhatsApp</h4>
+                                <p><a href="https://wa.me/" target="_blank">Discuter sur WhatsApp</a></p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-icon">✉️</div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>contact@nomentreprise.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulaire -->
+                    <form class="contact-form" onsubmit="handleSubmit(event)">
+                        <div class="form-group">
+                            <label for="name">Nom complet</label>
+                            <input type="text" id="name" name="name" placeholder="Votre nom" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Adresse email</label>
+                            <input type="email" id="email" name="email" placeholder="votre@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Comment pouvons-nous vous aider ?" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; border:none;">Envoyer le message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 8️⃣ FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="social-icons">
+                <a href="#" aria-label="LinkedIn">IN</a>
+                <a href="#" aria-label="Facebook">FB</a>
+                <a href="#" aria-label="Instagram">IG</a>
+                <a href="#" aria-label="Twitter/X">X</a>
+            </div>
+            
+            <div class="footer-links">
+                <a href="#">Mentions légales</a>
+                <a href="#">Politique de confidentialité</a>
+                <a href="#">CGV</a>
+            </div>
+
+            <p>&copy; 2023 NomEntreprise. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT SIMPLE -->
+    <script>
+        // Gestion du menu mobile
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            // Change l'icône de burger à croix si nécessaire, ici simple bascule
+            mobileMenuBtn.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+        });
+
+        // Fermer le menu quand on clique sur un lien
+        function closeMenu() {
+            if (window.innerWidth <= 768) {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.textContent = '☰';
+            }
+        }
+
+        // Simulation d'envoi de formulaire (UX)
+        function handleSubmit(event) {
+            event.preventDefault();
+            const btn = event.target.querySelector('button');
+            const originalText = btn.textContent;
+
+            btn.textContent = "Message envoyé ! ✓";
+            btn.style.backgroundColor = "#10b981"; // Vert succès
+
+            // Réinitialiser le formulaire après un délai
+            setTimeout(() => {
+                event.target.reset();
+                btn.textContent = originalText;
+                btn.style.backgroundColor = ""; // Retour à la couleur CSS d'origine
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
